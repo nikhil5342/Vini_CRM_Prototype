@@ -22,7 +22,7 @@ body{font-family:var(--sans);background:var(--surface);color:var(--text);
   -webkit-font-smoothing:antialiased;font-size:14px;line-height:1.4}
 .app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
 
-/* ---------- SIDEBAR ---------- */
+/* SIDEBAR */
 .nav{background:var(--ink);color:#fff;padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
 .brand{display:flex;align-items:center;gap:10px;padding:0 6px 4px}
 .brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--violet),var(--primary));
@@ -31,8 +31,9 @@ body{font-family:var(--sans);background:var(--surface);color:var(--text);
 .brand .name span{color:var(--nav-mut);font-weight:500;font-size:11px;display:block;letter-spacing:.3px;margin-top:1px}
 .navsec{color:var(--nav-mut);font-size:10.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;margin:22px 8px 8px}
 .navitem{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:9px;color:#cfcdeb;
-  font-weight:500;cursor:pointer;margin-bottom:2px;font-size:13.5px}
+  font-weight:500;cursor:pointer;margin-bottom:2px;font-size:13.5px;user-select:none}
 .navitem svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9}
+.navitem:hover{background:rgba(255,255,255,.05)}
 .navitem.active{background:linear-gradient(90deg,rgba(124,58,237,.28),rgba(79,70,229,.18));color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .navitem .count{margin-left:auto;background:var(--hot);color:#fff;font-size:11px;font-weight:700;
   border-radius:20px;padding:1px 7px;font-family:var(--mono)}
@@ -43,27 +44,31 @@ body{font-family:var(--sans);background:var(--surface);color:var(--text);
 .repcard .rn{font-weight:600;font-size:13px}
 .repcard .rr{color:var(--nav-mut);font-size:11px}
 
-/* ---------- MAIN ---------- */
+/* MAIN */
 .main{padding:24px 30px 40px;max-width:1250px}
 .head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
 .head h1{margin:0;font-size:24px;letter-spacing:-.5px}
 .head .sub{color:var(--mut);margin-top:4px;font-size:13px}
 .head .sub b{color:var(--text);font-weight:600}
 .search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
-  border-radius:10px;padding:9px 13px;color:var(--mut2);width:250px;font-size:13px}
-.search svg{width:15px;height:15px;stroke:var(--mut2);fill:none;stroke-width:2}
+  border-radius:10px;padding:0 13px;color:var(--mut2);width:260px;height:40px}
+.search svg{width:15px;height:15px;stroke:var(--mut2);fill:none;stroke-width:2;flex:0 0 auto}
+.search input{border:0;outline:0;background:transparent;width:100%;font-size:13px;font-family:var(--sans);color:var(--text)}
 
-/* stat cards */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;position:relative;overflow:hidden}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;transition:.14s}
+.stat.clickable{cursor:pointer}
+.stat.clickable:hover{border-color:var(--mut2);box-shadow:0 3px 12px rgba(23,20,58,.08);transform:translateY(-1px)}
+.stat.sel{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.14)}
+.stat .filtertag{font-size:10px;font-weight:700;color:var(--primary);margin-top:7px;display:flex;align-items:center;gap:4px}
+.stat .filtertag svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.5}
 .stat .k{color:var(--mut);font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px}
 .stat .k .dot{width:8px;height:8px;border-radius:50%}
 .stat .v{font-family:var(--mono);font-size:29px;font-weight:700;margin-top:9px;letter-spacing:-1px;line-height:1}
 .stat .cap{font-size:11.5px;color:var(--mut2);margin-top:6px}
 .stat .cap b{font-weight:700}
-.stat.hot .v{color:var(--hot-d)} .stat.risk .v{color:var(--risk)} .stat.ok .v{color:var(--ok)}
+.stat.hot .v{color:var(--hot-d)} .stat.risk .v{color:var(--risk)} .stat.ok .v{color:var(--ok)} .stat.pr .v{color:var(--primary)}
 
-/* toolbar */
 .toolbar{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
 .seg{display:inline-flex;background:#ecebf5;border-radius:10px;padding:3px}
 .seg button{border:0;background:transparent;padding:7px 14px;border-radius:8px;font-weight:600;font-size:12.5px;
@@ -71,13 +76,12 @@ body{font-family:var(--sans);background:var(--surface);color:var(--text);
 .seg button.on{background:#fff;color:var(--primary-d);box-shadow:0 1px 4px rgba(23,20,58,.12)}
 .chips{display:flex;gap:7px;margin-left:auto;flex-wrap:wrap}
 .chip{font-size:12px;font-weight:600;color:var(--mut);background:var(--card);border:1px solid var(--line);
-  border-radius:20px;padding:6px 12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  border-radius:20px;padding:6px 12px;cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none}
+.chip:hover{border-color:var(--mut2)}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip .n{font-family:var(--mono);opacity:.8}
 
-/* ---------- TABLE ---------- */
-.tablewrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
-  box-shadow:0 1px 3px rgba(23,20,58,.04)}
+.tablewrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(23,20,58,.04)}
 table{width:100%;border-collapse:collapse}
 thead th{text-align:left;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--mut2);
   font-weight:700;padding:13px 14px;background:#fbfbfe;border-bottom:1px solid var(--line)}
@@ -86,6 +90,7 @@ tbody tr:last-child td{border-bottom:0}
 tbody tr{position:relative;transition:background .12s}
 tbody tr:hover{background:#fafaff}
 tbody tr.lost{opacity:.5}
+.emptyrow td{text-align:center;color:var(--mut2);padding:40px;font-size:13px}
 .rowaccent{position:absolute;left:0;top:0;bottom:0;width:3px}
 .lead-cell{display:flex;align-items:center;gap:11px}
 .lead-cell .rank{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--mut2);width:20px;text-align:right}
@@ -97,14 +102,13 @@ tbody tr.lost{opacity:.5}
 .veh{font-weight:600;font-size:13px}
 .veh small{display:block;color:var(--mut2);font-weight:500;font-size:11.5px;margin-top:1px}
 
-/* score chip */
 .score{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;cursor:pointer;font-family:var(--sans);padding:0}
 .score .ring{width:40px;height:40px;position:relative;display:grid;place-items:center}
 .score .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .score .ring .num{font-family:var(--mono);font-weight:700;font-size:13.5px}
 .score .why{font-size:11px;color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.score:hover .why{color:var(--primary-d)}
 
-/* status badge */
 .st{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .st .d{width:7px;height:7px;border-radius:50%}
 .st-ai{background:var(--hot-bg);color:var(--hot-d)} .st-ai .d{background:var(--hot)}
@@ -114,7 +118,6 @@ tbody tr.lost{opacity:.5}
 .st-bk{background:var(--ok-bg);color:var(--ok)} .st-bk .d{background:var(--ok)}
 .st-lost{background:#fef2f2;color:#b91c1c} .st-lost .d{background:#ef4444}
 
-/* last touch */
 .touch{font-family:var(--mono);font-size:12.5px;font-weight:600}
 .sla{margin-top:4px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;display:inline-flex;align-items:center;gap:4px}
 .sla-brk{background:var(--risk-bg);color:var(--risk)}
@@ -123,16 +126,23 @@ tbody tr.lost{opacity:.5}
 .sla svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.4}
 .contact{font-family:var(--mono);font-size:12.5px;color:var(--mut)}
 
-/* action buttons */
 .acts{display:flex;gap:6px;justify-content:flex-end}
-.act{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;
-  display:grid;place-items:center;color:var(--mut)}
+.act{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--mut)}
 .act svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9}
 .act:hover{border-color:var(--primary);color:var(--primary);background:#f5f4ff}
 .act.book{background:var(--primary);border-color:var(--primary);color:#fff}
 .act.book:hover{background:var(--primary-d)}
+.note{font-size:11px;color:var(--mut2);margin-top:12px}
+.note b{color:var(--mut)}
 
-/* ---------- DRAWER / PANES ---------- */
+/* placeholder view */
+.placeholder{display:grid;place-items:center;min-height:62vh;text-align:center}
+.placeholder .pi{width:74px;height:74px;border-radius:18px;background:#ecebf5;display:grid;place-items:center;margin:0 auto 18px}
+.placeholder .pi svg{width:32px;height:32px;stroke:var(--primary);fill:none;stroke-width:1.8}
+.placeholder h2{margin:0 0 8px;font-size:20px}
+.placeholder p{color:var(--mut);max-width:380px;margin:0 auto;font-size:13.5px;line-height:1.55}
+
+/* DRAWER */
 .backdrop{position:fixed;inset:0;background:rgba(23,20,58,.32);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .backdrop.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;height:100vh;width:470px;background:var(--card);z-index:50;
@@ -143,24 +153,23 @@ tbody tr.lost{opacity:.5}
 .dhead .eyebrow{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--violet)}
 .dhead h2{margin:5px 0 0;font-size:19px;letter-spacing:-.3px}
 .dhead .who{color:var(--mut);font-size:12.5px;margin-top:3px}
-.xbtn{border:1px solid var(--line);background:#fff;border-radius:9px;width:34px;height:34px;cursor:pointer;
-  display:grid;place-items:center;color:var(--mut)}
+.xbtn{border:1px solid var(--line);background:#fff;border-radius:9px;width:34px;height:34px;cursor:pointer;display:grid;place-items:center;color:var(--mut)}
 .xbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 .dbody{padding:22px;overflow-y:auto;flex:1}
 .dfoot{padding:16px 22px;border-top:1px solid var(--line);display:flex;gap:10px}
 .btn{flex:1;border:0;border-radius:11px;padding:13px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--sans)}
 .btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-d)}
-.btn-ok{background:var(--ok);color:#fff}
+.btn-ok{background:var(--ok);color:#fff}.btn-ok:hover{background:#047a54}
 .btn-ghost{flex:0 0 auto;background:#fff;border:1px solid var(--line);color:var(--mut);padding:13px 18px}
+.btn-ghost:hover{border-color:var(--mut2)}
 
-/* score pane */
 .finalrow{display:flex;gap:12px;margin-bottom:20px}
 .finalcard{flex:1;border:1px solid var(--line);border-radius:13px;padding:14px;text-align:center;background:#fbfbfe}
 .finalcard .lab{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
 .finalcard .big{font-family:var(--mono);font-size:30px;font-weight:700;margin-top:6px;letter-spacing:-1px}
 .finalcard.pri{background:linear-gradient(135deg,#17143a,#2d2570);border-color:#17143a}
 .finalcard.pri .lab{color:#b7b3e8}.finalcard.pri .big{color:#fff}
-.finalcard .op{font-family:var(--mono);font-size:15px;color:var(--mut2);align-self:center;font-weight:700}
+.op{font-family:var(--mono);font-size:15px;color:var(--mut2);font-weight:700}
 .opwrap{display:flex;align-items:center;gap:10px;flex:1}
 .sectlab{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--mut2);margin:6px 0 12px}
 .factor{margin-bottom:15px}
@@ -175,13 +184,17 @@ tbody tr.lost{opacity:.5}
 .umult .ut{display:flex;justify-content:space-between;align-items:center}
 .umult .un{font-weight:700;color:var(--hot-d);font-size:13.5px}
 .umult .uv{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--hot-d)}
-.umult .ur{font-size:12px;color:var(--hot-d);margin-top:6px;opacity:.95}
+.umult .ur{font-size:12px;color:var(--hot-d);margin-top:6px}
 
-/* summary pane */
 .kv{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;margin-bottom:18px}
 .kv .k{color:var(--mut);font-size:12.5px;font-weight:600}
 .kv .v{font-size:13px;font-weight:600}
 .kv .v.mono{font-family:var(--mono);font-weight:600}
+.repnotes{border:1px solid var(--line);background:#fbfbfe;border-radius:11px;padding:12px 14px;font-size:12.5px;
+  color:var(--text);line-height:1.5;margin-bottom:20px;white-space:pre-wrap}
+.repnotes.empty{color:var(--mut2);font-family:var(--mono);font-weight:600}
+.name-link{cursor:pointer}
+.name-link:hover{color:var(--primary);text-decoration:underline;text-underline-offset:2px}
 .signals{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .sig{border-radius:9px;padding:8px 11px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px}
 .sig svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
@@ -196,26 +209,23 @@ tbody tr.lost{opacity:.5}
 .msg .tx{font-size:12.5px;line-height:1.5}
 .msg .nm{font-size:10.5px;font-weight:700;color:var(--mut2);margin-bottom:2px;letter-spacing:.3px}
 
-/* booking pane */
 .field{margin-bottom:15px}
 .field label{display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:6px;letter-spacing:.2px}
-.field .inp{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13.5px;
-  font-family:var(--sans);background:#fff;font-weight:600;color:var(--text)}
+.field .inp{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13.5px;font-family:var(--sans);background:#fff;font-weight:600;color:var(--text)}
+.field .inp:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
 .field .inp.lock{background:#f4f4fa;color:var(--mut);cursor:not-allowed}
-.field .inp.lock::after{content:"🔒"}
 .lockrow{display:flex;align-items:center;gap:6px}
 .lockrow .lk{font-size:10px;color:var(--mut2);font-weight:700}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.slot{border:1px solid var(--line);border-radius:10px;padding:11px 6px;text-align:center;font-size:12.5px;
-  font-weight:650;cursor:pointer;background:#fff;font-family:var(--mono)}
+.slot{border:1px solid var(--line);border-radius:10px;padding:11px 6px;text-align:center;font-size:12.5px;font-weight:650;cursor:pointer;background:#fff;font-family:var(--mono)}
+.slot:hover{border-color:var(--primary)}
 .slot.sel{background:var(--primary);color:#fff;border-color:var(--primary)}
 .slot.off{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.slot.off:hover{border-color:var(--line)}
 .slot small{display:block;font-family:var(--sans);font-weight:600;font-size:10px;opacity:.75;margin-top:2px}
-.prefill{font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:7px;
-  padding:3px 8px;display:inline-flex;align-items:center;gap:5px;margin-left:8px}
+.prefill{font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:7px;padding:3px 8px;display:inline-flex;align-items:center;gap:5px;margin-left:8px}
 
-/* call pane */
 .calling{text-align:center;padding:8px 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
 .calling .pulse{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;
   background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 0 0 8px rgba(5,150,105,.14),0 0 0 18px rgba(5,150,105,.07)}
@@ -225,139 +235,60 @@ tbody tr.lost{opacity:.5}
 select.inp,textarea.inp{width:100%}
 textarea.inp{resize:vertical;min-height:70px;font-family:var(--sans);font-weight:500;line-height:1.5}
 
-.note{font-size:11px;color:var(--mut2);text-align:center;padding-top:8px}
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
+  padding:13px 20px;border-radius:12px;font-weight:600;font-size:13.5px;box-shadow:0 14px 44px rgba(23,20,58,.4);
+  opacity:0;pointer-events:none;transition:all .25s;z-index:80;display:flex;align-items:center;gap:11px;max-width:420px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast .tdot{width:20px;height:20px;border-radius:50%;background:var(--ok);display:grid;place-items:center;flex:0 0 auto}
+.toast .tdot svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:3}
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- SIDEBAR -->
   <aside class="nav">
     <div class="brand">
       <div class="logo">V</div>
       <div class="name">Vini CRM<span>SUNRISE TOYOTA</span></div>
     </div>
     <div class="navsec">Sell</div>
-    <div class="navitem active">
-      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg> My Leads <span class="count">5</span>
+    <div class="navitem active" data-view="leads" onclick="setView('leads')">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg> My Leads <span class="count" id="navLeadCount">5</span>
     </div>
-    <div class="navitem">
+    <div class="navitem" data-view="appointments" onclick="setView('appointments')">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Appointments
     </div>
-    <div class="navitem">
+    <div class="navitem" data-view="inbox" onclick="setView('inbox')">
       <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Inbox
-    </div>
-    <div class="navsec">Manage</div>
-    <div class="navitem">
-      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 9l-5 5-3-3-4 4"/></svg> Performance
-    </div>
-    <div class="navitem">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.5 2h-5l-.3 2.6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L3 11a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.3 2.4h5l.3-2.6a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6a7 7 0 0 0 .1-1z"/></svg> Settings
     </div>
     <div class="repcard">
       <div class="av">ML</div>
       <div><div class="rn">Marcus Lee</div><div class="rr">Sales · BDC</div></div>
     </div>
   </aside>
-
-  <!-- MAIN -->
-  <main class="main">
-    <div class="head">
-      <div>
-        <h1>My Leads</h1>
-        <div class="sub">Tue, Jul 29 · <b>Vini engaged every lead in seconds.</b> Here's who to work next.</div>
-      </div>
-      <div class="search">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
-        Search leads…
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat hot">
-        <div class="k"><span class="dot" style="background:var(--hot)"></span>Hot leads · needs action</div>
-        <div class="v">5</div>
-        <div class="cap"><b>2</b> handed off by Vini in last hour</div>
-      </div>
-      <div class="stat risk">
-        <div class="k"><span class="dot" style="background:var(--risk)"></span>SLA at-risk</div>
-        <div class="v">2</div>
-        <div class="cap">Hot leads aging past <b>5-min</b> touch</div>
-      </div>
-      <div class="stat ok">
-        <div class="k"><span class="dot" style="background:var(--ok)"></span>Appointments today</div>
-        <div class="v">3</div>
-        <div class="cap"><b>1</b> booked from Vini this morning</div>
-      </div>
-      <div class="stat">
-        <div class="k"><span class="dot" style="background:var(--primary)"></span>Lead → Appt · this wk</div>
-        <div class="v">11%</div>
-        <div class="cap">↑ from 8% · target <b>12%</b></div>
-      </div>
-    </div>
-
-    <div class="toolbar">
-      <div class="seg">
-        <button class="on">Priority</button>
-        <button>Newest</button>
-        <button>SLA at-risk</button>
-      </div>
-      <div class="chips">
-        <div class="chip on">All <span class="n">10</span></div>
-        <div class="chip">New · AI Engaged <span class="n">3</span></div>
-        <div class="chip">Working <span class="n">2</span></div>
-        <div class="chip">Follow-up <span class="n">2</span></div>
-        <div class="chip">Booked <span class="n">1</span></div>
-      </div>
-    </div>
-
-    <div class="tablewrap">
-      <table>
-        <thead><tr>
-          <th style="width:220px">Lead</th>
-          <th>Vehicle of interest</th>
-          <th style="width:120px">Hot score</th>
-          <th style="width:150px">Status</th>
-          <th style="width:130px">Last touch</th>
-          <th style="width:120px">Contact</th>
-          <th style="width:130px;text-align:right">Actions</th>
-        </tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-    <div class="note">Ranked by <b>Priority = Intent&nbsp;score &times; Urgency</b>. A hot lead that's aging is pushed up, not buried by newer, colder ones.</div>
-  </main>
+  <main class="main" id="main"></main>
 </div>
 
-<!-- DRAWER -->
 <div class="backdrop" id="backdrop" onclick="closePane()"></div>
 <div class="drawer" id="drawer">
   <div class="dhead">
-    <div>
-      <div class="eyebrow" id="d-eyebrow">—</div>
-      <h2 id="d-title">—</h2>
-      <div class="who" id="d-who">—</div>
-    </div>
+    <div><div class="eyebrow" id="d-eyebrow">—</div><h2 id="d-title">—</h2><div class="who" id="d-who">—</div></div>
     <button class="xbtn" onclick="closePane()"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="dbody" id="d-body"></div>
   <div class="dfoot" id="d-foot"></div>
 </div>
+<div class="toast" id="toast"><span class="tdot"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span id="toastMsg"></span></div>
 
 <script>
 /* ---------------- DATA ---------------- */
-const FACTORS = [
-  ["Explicit intent & timeline",30],
-  ["Financing readiness",20],
-  ["Engagement depth",20],
-  ["Inventory match",15],
-  ["Lead source quality",10],
-  ["Returning customer",5],
-];
-// pct = how much of each factor's weight this lead earns
-const leads = [
+const FACTORS=[["Explicit intent & timeline",30],["Financing readiness",20],["Engagement depth",20],
+  ["Inventory match",15],["Lead source quality",10],["Returning customer",5]];
+
+const leads=[
   {id:1,name:"Jennifer Park",loc:"Fremont, CA",type:"ret",veh:"2024 RAV4 Hybrid",trim:"XLE Premium AWD",
-   status:"ai",contact:"(510) 555-0142",touchMin:6,leadDate:"Jul 29, 8:42 AM",
-   pct:[100,90,85,100,70,100], urg:{m:1.5,label:"SLA breached",reason:"Hot lead, 6 min old — past the 5-min handoff SLA. Rescue before she calls the next dealer."},
+   status:"ai",contact:"(510) 555-0142",touchMin:6,created:29,leadDate:"Jul 29, 8:42 AM",
+   pct:[100,90,85,100,70,100],urg:{m:1.5,label:"SLA breached",reason:"Hot lead, 6 min old — past the 5-min handoff SLA. Rescue before she calls the next dealer."},
    convo:{model:"2024 RAV4 Hybrid XLE Premium",interest:"Test drive + purchase",slot:"Requested — Wed or Thu PM",
      carLoc:"Main lot · Stall B-14",centre:"Sunrise Toyota, 4901 Auto Mall Pkwy, Fremont",
      sigs:[["good","Asked to book a test drive this week"],["good","Requested finance pre-qualification"],["info","Has a trade-in to discuss"]],
@@ -367,8 +298,8 @@ const leads = [
              ["c","Jennifer","This week's perfect. Wednesday or Thursday afternoon."]]}},
 
   {id:2,name:"David Rodriguez",loc:"San Jose, CA",type:"new",veh:"2023 Tacoma TRD",trim:"TRD Off-Road 4x4",
-   status:"ai",contact:"(408) 555-0198",touchMin:3,leadDate:"Jul 29, 9:05 AM",
-   pct:[100,85,90,100,80,0], urg:{m:1.2,label:"Fresh handoff",reason:"Handed off 3 min ago, still inside the 5-min window. Strike while the conversation is warm."},
+   status:"ai",contact:"(408) 555-0198",touchMin:3,created:6,leadDate:"Jul 29, 9:05 AM",
+   pct:[100,85,90,100,80,0],urg:{m:1.2,label:"Fresh handoff",reason:"Handed off 3 min ago, still inside the 5-min window. Strike while the conversation is warm."},
    convo:{model:"2023 Tacoma TRD Off-Road",interest:"Test drive",slot:"Requested — Saturday",
      carLoc:"Truck row · Stall T-3",centre:"Sunrise Toyota, Fremont",
      sigs:[["good","Asked if the TRD is available this weekend"],["warn","Asked about payments — no pre-qual yet"],["info","First-time buyer with us"]],
@@ -378,8 +309,8 @@ const leads = [
              ["c","David","Saturday could work, yeah."]]}},
 
   {id:3,name:"Sarah Chen",loc:"Milpitas, CA",type:"new",veh:"2024 Camry XSE",trim:"XSE V6",
-   status:"work",contact:"(408) 555-0176",touchMin:22,leadDate:"Jul 28, 4:10 PM",
-   pct:[80,70,90,100,50,0], urg:{m:1.1,label:"Active",reason:"You're working this deal — last touch 22 min ago. Keep the momentum."},
+   status:"work",contact:"(408) 555-0176",touchMin:22,created:1001,leadDate:"Jul 28, 4:10 PM",
+   pct:[80,70,90,100,50,0],urg:{m:1.1,label:"Active",reason:"You're working this deal — last touch 22 min ago. Keep the momentum."},
    convo:{model:"2024 Camry XSE V6",interest:"Purchase — comparing trims",slot:"None yet",
      carLoc:"Showroom floor",centre:"Sunrise Toyota, Fremont",
      sigs:[["good","Timeline: buying this month"],["info","Asked lease vs finance"],["good","Long chat — 12 messages"]],
@@ -387,8 +318,8 @@ const leads = [
              ["v","Vini","The XSE adds the sport suspension and leather. Want me to have someone walk you through both?"]]}},
 
   {id:4,name:"Michael Brooks",loc:"Union City, CA",type:"ret",veh:"2022 Highlander",trim:"XLE AWD",
-   status:"fu",contact:"(510) 555-0121",touchMin:1440,leadDate:"Jul 27, 11:00 AM",
-   pct:[70,90,60,80,50,100], urg:{m:1.0,label:"Scheduled",reason:"Follow-up already scheduled for Saturday. No action needed right now."},
+   status:"fu",contact:"(510) 555-0121",touchMin:1440,created:2795,leadDate:"Jul 27, 11:00 AM",
+   pct:[70,90,60,80,50,100],urg:{m:1.0,label:"Scheduled",reason:"Follow-up already scheduled for Saturday. No action needed right now."},
    convo:{model:"2022 Highlander XLE",interest:"Purchase",slot:"Sat 11:00 AM (set)",
      carLoc:"Used lot · U-8",centre:"Sunrise Toyota, Fremont",
      sigs:[["good","Wants to come in this weekend"],["good","Pre-approved through his bank"],["info","Returning customer"]],
@@ -396,8 +327,8 @@ const leads = [
              ["v","Vini","Great — I've penciled Saturday 11 AM. Marcus will confirm."]]}},
 
   {id:5,name:"Amanda Wilson",loc:"Newark, CA",type:"new",veh:"2024 Corolla",trim:"SE",
-   status:"ai",contact:"(510) 555-0155",touchMin:40,leadDate:"Jul 29, 8:20 AM",
-   pct:[60,50,80,80,40,0], urg:{m:1.3,label:"Aging",reason:"New handoff cooling — 40 min old with no rep touch. Don't let a warm lead go cold."},
+   status:"ai",contact:"(510) 555-0155",touchMin:40,created:51,leadDate:"Jul 29, 8:20 AM",
+   pct:[60,50,80,80,40,0],urg:{m:1.3,label:"Aging",reason:"New handoff cooling — 40 min old with no rep touch. Don't let a warm lead go cold."},
    convo:{model:"2024 Corolla SE",interest:"Browsing trims",slot:"None yet",
      carLoc:"Front lot · F-22",centre:"Sunrise Toyota, Fremont",
      sigs:[["info","Comparing trims, no firm date"],["good","Responsive to texts"],["warn","Financing not discussed"]],
@@ -405,8 +336,8 @@ const leads = [
              ["v","Vini","The SE adds sport styling and better wheels. Want to see them side by side?"]]}},
 
   {id:6,name:"James Taylor",loc:"Hayward, CA",type:"new",veh:"2023 4Runner",trim:"SR5",
-   status:"work",contact:"(510) 555-0188",touchMin:180,leadDate:"Jul 28, 1:30 PM",
-   pct:[50,40,60,100,30,0], urg:{m:0.9,label:"Cooling",reason:"Price objection raised, 3 hrs since touch. Re-engage with a value angle, not a hard push."},
+   status:"work",contact:"(510) 555-0188",touchMin:180,created:1161,leadDate:"Jul 28, 1:30 PM",
+   pct:[50,40,60,100,30,0],urg:{m:0.9,label:"Cooling",reason:"Price objection raised, 3 hrs since touch. Re-engage with a value angle, not a hard push."},
    convo:{model:"2023 4Runner SR5",interest:"Purchase",slot:"None",
      carLoc:"SUV row · S-5",centre:"Sunrise Toyota, Fremont",
      sigs:[["warn","Balked at the monthly payment"],["warn","Still shopping around"],["info","Answered call, kept it brief"]],
@@ -414,16 +345,16 @@ const leads = [
              ["v","Vini","I hear you. There are lease and longer-term options that lower it — worth a quick look?"]]}},
 
   {id:7,name:"Lisa Anderson",loc:"Fremont, CA",type:"new",veh:"2024 Sienna",trim:"LE",
-   status:"un",contact:"(510) 555-0133",touchMin:300,leadDate:"Jul 28, 10:15 AM",attempts:"2/4",
-   pct:[50,20,40,80,40,0], urg:{m:0.8,label:"Unreachable",reason:"2 of 4 attempts, no answer. Vini is running the follow-up cadence automatically."},
+   status:"un",contact:"(510) 555-0133",touchMin:300,created:1356,leadDate:"Jul 28, 10:15 AM",attempts:"2/4",
+   pct:[50,20,40,80,40,0],urg:{m:0.8,label:"Unreachable",reason:"2 of 4 attempts, no answer. Vini is running the follow-up cadence automatically."},
    convo:{model:"2024 Sienna LE",interest:"Early interest",slot:"None",
      carLoc:"Van lot · V-2",centre:"Sunrise Toyota, Fremont",
      sigs:[["info","Browsing minivans"],["warn","Voicemail only — no reply yet"]],
      script:[["v","Vini","Hi Lisa, following up on the Sienna you looked at. Reply anytime and I'll help!"]]}},
 
   {id:8,name:"Robert Kim",loc:"San Leandro, CA",type:"ret",veh:"2021 Tundra",trim:"SR5",
-   status:"fu",contact:"(510) 555-0109",touchMin:2880,leadDate:"Jul 26, 9:00 AM",
-   pct:[35,30,45,60,20,100], urg:{m:0.8,label:"Long-cycle",reason:"Follow-up set for later this week. Low urgency — leave it in the cadence."},
+   status:"fu",contact:"(510) 555-0109",touchMin:2880,created:4331,leadDate:"Jul 26, 9:00 AM",
+   pct:[35,30,45,60,20,100],urg:{m:0.8,label:"Long-cycle",reason:"Follow-up set for later this week. Low urgency — leave it in the cadence."},
    convo:{model:"2021 Tundra SR5",interest:"Maybe upgrading",slot:"Thu (tentative)",
      carLoc:"Used lot · U-15",centre:"Sunrise Toyota, Fremont",
      sigs:[["info","Considering an upgrade"],["info","Returning customer"]],
@@ -431,94 +362,210 @@ const leads = [
              ["v","Vini","Happy to check your trade value when you're ready — no rush!"]]}},
 
   {id:10,name:"Chris Martin",loc:"Fremont, CA",type:"new",veh:"2023 Venza",trim:"XLE",
-   status:"bk",contact:"(510) 555-0170",touchMin:120,leadDate:"Jul 29, 7:50 AM",booked:"Tomorrow · 2:00 PM",
-   pct:[90,80,80,100,60,0], urg:{m:1.0,label:"Booked",reason:"Appointment confirmed for tomorrow 2 PM. Nice — this one's done."},
+   status:"bk",contact:"(510) 555-0170",touchMin:120,created:81,leadDate:"Jul 29, 7:50 AM",booked:"Wed, Jul 30 · 2:00 PM",
+   pct:[90,80,80,100,60,0],urg:{m:1.0,label:"Booked",reason:"Appointment confirmed for tomorrow 2 PM. Nice — this one's done."},
    convo:{model:"2023 Venza XLE",interest:"Test drive — booked",slot:"Wed 2:00 PM (confirmed)",
      carLoc:"Front lot · F-4",centre:"Sunrise Toyota, Fremont",
      sigs:[["good","Booked a test drive via Vini"],["good","Pre-qualified"]],
      script:[["c","Chris","Let's do the test drive."],["v","Vini","Booked you for Wed 2 PM. See you then!"]]}},
 
   {id:9,name:"Emily Davis",loc:"Castro Valley, CA",type:"new",veh:"2024 Prius",trim:"LE",
-   status:"lost",contact:"(510) 555-0166",touchMin:5760,leadDate:"Jul 25, 3:00 PM",
-   pct:[20,10,30,60,20,0], urg:{m:0.5,label:"Lost",reason:"Bought elsewhere. Closed out."},
+   status:"lost",contact:"(510) 555-0166",touchMin:5760,created:5765,leadDate:"Jul 25, 3:00 PM",
+   pct:[20,10,30,60,20,0],urg:{m:0.5,label:"Lost",reason:"Bought elsewhere. Closed out."},
    convo:{model:"2024 Prius LE",interest:"—",slot:"—",carLoc:"—",centre:"—",
      sigs:[["warn","Purchased from another dealer"]],script:[["c","Emily","Thanks, I ended up buying somewhere else."]]}},
 ];
 
-const STATUS = {
-  ai:{cls:"st-ai",label:"New · AI Engaged"}, work:{cls:"st-work",label:"Working"},
-  fu:{cls:"st-fu",label:"Follow-up set"}, un:{cls:"st-un",label:"Unreachable"},
-  bk:{cls:"st-bk",label:"Appt Booked"}, lost:{cls:"st-lost",label:"Lost"},
-};
-const ACCENT = {ai:"var(--hot)",work:"var(--primary)",fu:"#0ea5e9",un:"#94a3b8",bk:"var(--ok)",lost:"#ef4444"};
+const STATUS={ai:{cls:"st-ai",label:"New · AI Engaged"},work:{cls:"st-work",label:"Working"},
+  fu:{cls:"st-fu",label:"Follow-up set"},un:{cls:"st-un",label:"Unreachable"},
+  bk:{cls:"st-bk",label:"Appt Booked"},lost:{cls:"st-lost",label:"Lost"}};
+const ACCENT={ai:"var(--hot)",work:"var(--primary)",fu:"#0ea5e9",un:"#94a3b8",bk:"var(--ok)",lost:"#ef4444"};
 
-function intentOf(l){ return Math.round(FACTORS.reduce((s,f,i)=>s+f[1]*l.pct[i]/100,0)); }
-function priorityOf(l){ return intentOf(l)*l.urg.m; }
-function scoreColor(v){ return v>=80?"var(--hot)":v>=60?"#f59e0b":v>=45?"#eab308":"#94a3b8"; }
-function fmtTouch(m){ if(m<60)return m+" min"; if(m<1440)return Math.round(m/60)+" hr"; return Math.round(m/1440)+" d"; }
+/* ---------------- STATE ---------------- */
+const state={view:"leads",sort:"priority",filter:"all",search:"",openLead:null,bookSel:null};
+
+/* ---------------- HELPERS ---------------- */
+const intentOf=l=>Math.round(FACTORS.reduce((s,f,i)=>s+f[1]*l.pct[i]/100,0));
+const priorityOf=l=>intentOf(l)*l.urg.m;
+const isDone=l=>l.status==="bk"||l.status==="lost";
+const scoreColor=v=>v>=80?"var(--hot)":v>=60?"#f59e0b":v>=45?"#eab308":"#94a3b8";
+const fmtTouch=m=>m<60?m+" min":m<1440?Math.round(m/60)+" hr":Math.round(m/1440)+" d";
+function riskValue(l){
+  if(l.status==="ai") return l.touchMin>5 ? 10000+l.touchMin : 8000-l.touchMin;
+  if(l.status==="work") return 4000-l.touchMin*0.05;
+  if(l.status==="fu") return 2000;
+  if(l.status==="un") return 1500;
+  return intentOf(l);
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+/* ---------------- STAT / COUNTS ---------------- */
+const countBy=st=>leads.filter(l=>l.status===st).length;
+function stats(){
+  return {
+    hot:leads.filter(l=>l.status==="ai"||l.status==="work").length,
+    sla:leads.filter(l=>l.status==="ai"&&l.touchMin>5).length,
+    appts:countBy("bk"),
+  };
+}
+
+/* ---------------- FILTER + SORT ---------------- */
+function visibleLeads(){
+  let list=leads.slice();
+  if(state.view==="appointments"){
+    list=list.filter(l=>l.status==="bk");
+  }else if(state.filter==="hot"){
+    list=list.filter(l=>l.status==="ai"||l.status==="work");
+  }else if(state.filter==="sla"){
+    list=list.filter(l=>l.status==="ai"&&l.touchMin>5);
+  }else if(state.filter!=="all"){
+    list=list.filter(l=>l.status===state.filter);
+  }
+  const q=state.search.trim().toLowerCase();
+  if(q) list=list.filter(l=>(l.name+" "+l.veh+" "+l.trim+" "+l.loc).toLowerCase().includes(q));
+  list.sort((a,b)=>{
+    const ad=isDone(a),bd=isDone(b);
+    if(ad!==bd) return ad?1:-1;                 // done leads sink
+    if(state.sort==="newest") return a.created-b.created;
+    if(state.sort==="sla")    return riskValue(b)-riskValue(a);
+    return priorityOf(b)-priorityOf(a);         // priority
+  });
+  return list;
+}
+
+/* ---------------- RENDER: MAIN SHELL ---------------- */
+function renderMain(){
+  const m=document.getElementById("main");
+  // sidebar active
+  document.querySelectorAll(".navitem").forEach(n=>n.classList.toggle("active",n.dataset.view===state.view));
+  document.getElementById("navLeadCount").textContent=stats().hot;
+
+  if(state.view==="inbox"){
+    const meta=["Inbox","Unified text, call and email threads with every lead live here in the full build — so a rep can pick up exactly where Vini left off, without switching tools."];
+    m.innerHTML=`<div class="head"><div><h1>${meta[0]}</h1></div></div>
+      <div class="placeholder"><div><div class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div>
+      <h2>${meta[0]} — next in the build</h2><p>${meta[1]}</p></div></div>`;
+    return;
+  }
+
+  const isAppt=state.view==="appointments";
+  const st=stats();
+  const title=isAppt?"Appointments":"My Leads";
+  const sub=isAppt
+    ? `<div class="sub">Booked from Vini and by your team. <b>${st.appts}</b> on the board.</div>`
+    : `<div class="sub">Tue, Jul 29 · <b>Vini engaged every lead in seconds.</b> Here's who to work next.</div>`;
+
+  m.innerHTML=`
+    <div class="head">
+      <div><h1>${title}</h1>${sub}</div>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="searchInput" placeholder="Search name or vehicle…" oninput="setSearch(this.value)" value="${esc(state.search)}"></div>
+    </div>
+    ${isAppt?"":`<div class="stats" id="stats"></div>`}
+    ${isAppt?"":`<div class="toolbar" id="toolbar"></div>`}
+    <div class="tablewrap"><table>
+      <thead><tr>
+        <th style="width:220px">Lead</th><th>Vehicle of interest</th><th style="width:120px">Hot score</th>
+        <th style="width:150px">Status</th><th style="width:130px">${isAppt?"Appointment":"Last touch"}</th>
+        <th style="width:120px">Contact</th><th style="width:130px;text-align:right">Actions</th>
+      </tr></thead><tbody id="leadRows"></tbody>
+    </table></div>
+    ${isAppt?"":`<div class="note">Ranked by <b>${state.sort==="newest"?"newest lead first":state.sort==="sla"?"SLA at-risk first":"Priority = Intent × Urgency"}</b>. Booked and lost leads sink to the bottom.</div>`}`;
+
+  if(!isAppt){ renderStats(); renderToolbar(); }
+  const si=document.getElementById("searchInput");
+  if(si){ si.focus(); si.setSelectionRange(si.value.length,si.value.length); }
+  renderTable();
+}
+
+function renderStats(){
+  const st=stats(), el=document.getElementById("stats"); if(!el)return;
+  const tag=`<div class="filtertag"><svg viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg>Filtering — click to clear</div>`;
+  el.innerHTML=`
+    <div class="stat hot clickable ${state.filter==="hot"?"sel":""}" onclick="setFilter('hot')">
+      <div class="k"><span class="dot" style="background:var(--hot)"></span>Hot leads · needs action</div>
+      <div class="v">${st.hot}</div>${state.filter==="hot"?tag:`<div class="cap">Active AI-engaged &amp; working leads</div>`}</div>
+    <div class="stat risk clickable ${state.filter==="sla"?"sel":""}" onclick="setFilter('sla')">
+      <div class="k"><span class="dot" style="background:var(--risk)"></span>SLA at-risk</div>
+      <div class="v">${st.sla}</div>${state.filter==="sla"?tag:`<div class="cap">Hot leads aging past <b>5-min</b> touch</div>`}</div>
+    <div class="stat ok clickable" onclick="setView('appointments')">
+      <div class="k"><span class="dot" style="background:var(--ok)"></span>Appointments booked</div>
+      <div class="v">${st.appts}</div><div class="cap">View the appointments board →</div></div>
+    <div class="stat pr"><div class="k"><span class="dot" style="background:var(--primary)"></span>Lead → Appt · this wk</div>
+      <div class="v">11%</div><div class="cap">↑ from 8% · target <b>12%</b></div></div>`;
+}
+
+function renderToolbar(){
+  const el=document.getElementById("toolbar"); if(!el)return;
+  const seg=[["priority","Priority"],["newest","Newest"],["sla","SLA at-risk"]];
+  const chipDefs=[["all","All",leads.length],["ai","New · AI Engaged",countBy("ai")],
+    ["work","Working",countBy("work")],["fu","Follow-up",countBy("fu")],["bk","Booked",countBy("bk")]];
+  el.innerHTML=`
+    <div class="seg">${seg.map(x=>`<button class="${state.sort===x[0]?"on":""}" onclick="setSort('${x[0]}')">${x[1]}</button>`).join("")}</div>
+    <div class="chips">${chipDefs.map(c=>`<div class="chip ${state.filter===c[0]?"on":""}" onclick="setFilter('${c[0]}')">${c[1]} <span class="n">${c[2]}</span></div>`).join("")}</div>`;
+}
+
+function renderTable(){
+  const tb=document.getElementById("leadRows"); if(!tb)return;
+  const list=visibleLeads(), isAppt=state.view==="appointments";
+  if(!list.length){ tb.innerHTML=`<tr class="emptyrow"><td colspan="7">No leads match — try a different filter or search.</td></tr>`; return; }
+  tb.innerHTML=list.map((l,idx)=>{
+    const iv=intentOf(l), sc=scoreColor(iv), circ=2*Math.PI*16, off=circ*(1-iv/100), stt=STATUS[l.status];
+    const touchCell = l.status==="bk"
+      ? `<div class="touch">${l.booked||"Booked"}</div><span class="sla sla-ok"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Confirmed</span>`
+      : `<div class="touch">${fmtTouch(l.touchMin)} ago</div>${slaPill(l)}`;
+    return `<tr class="${l.status==="lost"?"lost":""}">
+      <td><div class="rowaccent" style="background:${ACCENT[l.status]}"></div>
+        <div class="lead-cell"><span class="rank">${isDone(l)?"–":idx+1}</span>
+          <div><div class="nm"><span class="name-link" onclick="openSummary(${l.id})" title="View conversation summary">${l.name}</span> <span class="badge ${l.type==="ret"?"b-ret":"b-new"}">${l.type==="ret"?"RETURNING":"NEW"}</span></div>
+          <div class="loc">${l.loc}</div></div></div></td>
+      <td><div class="veh">${l.veh}<small>${l.trim}</small></div></td>
+      <td><button class="score" onclick="openScore(${l.id})">
+        <span class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#eeedf6" stroke-width="4"/>
+        <circle cx="20" cy="20" r="16" fill="none" stroke="${sc}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/></svg>
+        <span class="num" style="color:${sc}">${iv}</span></span><span class="why">Why?</span></button></td>
+      <td><span class="st ${stt.cls}"><span class="d"></span>${stt.label}${l.attempts?" "+l.attempts:""}</span></td>
+      <td>${touchCell}</td>
+      <td><span class="contact">${l.contact}</span></td>
+      <td><div class="acts">
+        <button class="act" title="Conversation summary" onclick="openSummary(${l.id})"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+        <button class="act" title="Call &amp; log" onclick="openCall(${l.id})"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+        <button class="act book" title="Book appointment" onclick="openBook(${l.id})"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></button>
+      </div></td></tr>`;
+  }).join("");
+}
 
 function slaPill(l){
-  if(l.status==="bk") return `<span class="sla sla-ok"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Confirmed</span>`;
   if(l.status==="ai"&&l.touchMin>5) return `<span class="sla sla-brk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>SLA breached</span>`;
   if(l.status==="ai") return `<span class="sla sla-warn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${5-l.touchMin} min left</span>`;
   return "";
 }
 
-/* ---------------- RENDER TABLE ---------------- */
-function render(){
-  const sorted=[...leads].sort((a,b)=>{
-    if(a.status==="lost"&&b.status!=="lost")return 1;
-    if(b.status==="lost"&&a.status!=="lost")return -1;
-    return priorityOf(b)-priorityOf(a);
-  });
-  document.getElementById("rows").innerHTML = sorted.map((l,idx)=>{
-    const iv=intentOf(l), sc=scoreColor(iv), circ=2*Math.PI*16, off=circ*(1-iv/100);
-    const st=STATUS[l.status];
-    return `<tr class="${l.status==='lost'?'lost':''}">
-      <td><div class="rowaccent" style="background:${ACCENT[l.status]}"></div>
-        <div class="lead-cell"><span class="rank">${l.status==='lost'?'–':idx+1}</span>
-          <div><div class="nm">${l.name} <span class="badge ${l.type==='ret'?'b-ret':'b-new'}">${l.type==='ret'?'RETURNING':'NEW'}</span></div>
-          <div class="loc">${l.loc}</div></div>
-        </div></td>
-      <td><div class="veh">${l.veh}<small>${l.trim}</small></div></td>
-      <td><button class="score" onclick="openScore(${l.id})">
-          <span class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#eeedf6" stroke-width="4"/>
-          <circle cx="20" cy="20" r="16" fill="none" stroke="${sc}" stroke-width="4" stroke-linecap="round"
-          stroke-dasharray="${circ}" stroke-dashoffset="${off}"/></svg><span class="num" style="color:${sc}">${iv}</span></span>
-          <span class="why">Why?</span></button></td>
-      <td><span class="st ${st.cls}"><span class="d"></span>${st.label}${l.attempts?' '+l.attempts:''}</span></td>
-      <td><div class="touch">${l.status==='bk'?l.booked:fmtTouch(l.touchMin)+' ago'}</div>${slaPill(l)}</td>
-      <td><span class="contact">${l.contact}</span></td>
-      <td><div class="acts">
-        <button class="act" title="Conversation summary" onclick="openSummary(${l.id})"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
-        <button class="act" title="Call & log" onclick="openCall(${l.id})"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
-        <button class="act book" title="Book appointment" onclick="openBook(${l.id})"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></button>
-      </div></td>
-    </tr>`;
-  }).join("");
-}
+/* ---------------- CONTROLS ---------------- */
+function setView(v){ state.view=v; state.filter="all"; state.search=""; renderMain(); }
+function setSort(s){ state.sort=s; renderToolbar(); renderTable();
+  const n=document.querySelector(".note"); if(n) n.innerHTML=`Ranked by <b>${s==="newest"?"newest lead first":s==="sla"?"SLA at-risk first":"Priority = Intent × Urgency"}</b>. Booked and lost leads sink to the bottom.`; }
+function setFilter(f){ state.filter=(state.filter===f&&(f==="hot"||f==="sla"))?"all":f; renderStats(); renderToolbar(); renderTable(); }
+function setSearch(v){ state.search=v; renderTable(); }
 
 /* ---------------- PANES ---------------- */
 const drawer=document.getElementById("drawer"), backdrop=document.getElementById("backdrop");
-function byId(id){return leads.find(l=>l.id===id);}
+const byId=id=>leads.find(l=>l.id===id);
 function openDrawer(){drawer.classList.add("show");backdrop.classList.add("show");}
-function closePane(){drawer.classList.remove("show");backdrop.classList.remove("show");}
-function setHead(eb,t,w){document.getElementById("d-eyebrow").textContent=eb;
-  document.getElementById("d-title").textContent=t;document.getElementById("d-who").textContent=w;}
+function closePane(){drawer.classList.remove("show");backdrop.classList.remove("show");state.openLead=null;}
+function setHead(eb,t,w){document.getElementById("d-eyebrow").textContent=eb;document.getElementById("d-title").textContent=t;document.getElementById("d-who").textContent=w;}
 
 function openScore(id){
-  const l=byId(id), iv=intentOf(l), pr=Math.round(priorityOf(l));
+  const l=byId(id);state.openLead=id;
+  const iv=intentOf(l), pr=Math.round(priorityOf(l));
   setHead("Why this rank","Score breakdown",`${l.name} · ${l.veh}`);
-  const facts=FACTORS.map((f,i)=>{const pts=(f[1]*l.pct[i]/100);
-    const reasons=l.convo.sigs; return {name:f[0],w:f[1],pts:pts,pct:l.pct[i]};});
   const reasonMap={
-    "Explicit intent & timeline":l.convo.sigs.find(s=>/book|available|timeline|come in|weekend|this week|month/i.test(s[1]))?.[1]||"Interest level from the conversation",
+    "Explicit intent & timeline":l.convo.sigs.find(s=>/book|available|timeline|come in|weekend|this week|month|upgrade/i.test(s[1]))?.[1]||"Interest level from the conversation",
     "Financing readiness":l.convo.sigs.find(s=>/pre-qual|approved|payment|finance|lease/i.test(s[1]))?.[1]||"Financing not yet discussed",
-    "Engagement depth":l.convo.sigs.find(s=>/messages|responsive|chat|call/i.test(s[1]))?.[1]||"Limited back-and-forth so far",
+    "Engagement depth":l.convo.sigs.find(s=>/messages|responsive|chat|brief|voicemail/i.test(s[1]))?.[1]||"Limited back-and-forth so far",
     "Inventory match":l.pct[3]>=90?"Exact trim is in stock now":"Similar trim available",
     "Lead source quality":l.pct[4]>=70?"Came via phone — highest-intent source":(l.pct[4]>=50?"Marketplace / website lead":"Lower-intent social lead"),
-    "Returning customer":l.type==='ret'?"Existing customer — bought or serviced before":"First-time buyer",
-  };
+    "Returning customer":l.type==="ret"?"Existing customer — bought or serviced before":"First-time buyer"};
   document.getElementById("d-body").innerHTML=`
     <div class="finalrow">
       <div class="finalcard"><div class="lab">Intent</div><div class="big" style="color:${scoreColor(iv)}">${iv}</div></div>
@@ -528,25 +575,22 @@ function openScore(id){
       <div class="finalcard pri"><div class="lab">Priority</div><div class="big">${pr}</div></div>
     </div>
     <div class="sectlab">Intent score — ${iv}/100 · weighted factors</div>
-    ${facts.map(f=>`<div class="factor">
-      <div class="top"><span class="fn">${f.name} <span class="fw">· weight ${f.w}</span></span>
-        <span class="pts" style="color:${f.pts>=f.w*0.6?'var(--ok)':'var(--mut)'}">+${f.pts.toFixed(0)}</span></div>
-      <div class="bar"><i style="width:${f.pct}%"></i></div>
-      <div class="rz">${reasonMap[f.name]}</div>
-    </div>`).join("")}
+    ${FACTORS.map((f,i)=>{const pts=f[1]*l.pct[i]/100;return `<div class="factor">
+      <div class="top"><span class="fn">${f[0]} <span class="fw">· weight ${f[1]}</span></span>
+        <span class="pts" style="color:${pts>=f[1]*0.6?"var(--ok)":"var(--mut)"}">+${pts.toFixed(0)}</span></div>
+      <div class="bar"><i style="width:${l.pct[i]}%"></i></div><div class="rz">${reasonMap[f[0]]}</div></div>`;}).join("")}
     <div class="sectlab" style="margin-top:22px">Urgency multiplier — ×${l.urg.m.toFixed(1)}</div>
     <div class="umult"><div class="ut"><span class="un">${l.urg.label}</span><span class="uv">×${l.urg.m.toFixed(1)}</span></div>
       <div class="ur">${l.urg.reason}</div></div>`;
-  document.getElementById("d-foot").innerHTML=`
-    <button class="btn btn-ghost" onclick="closePane()">Close</button>
+  document.getElementById("d-foot").innerHTML=`<button class="btn btn-ghost" onclick="closePane()">Close</button>
     <button class="btn btn-primary" onclick="openBook(${l.id})">Book appointment</button>`;
   openDrawer();
 }
 
 function openSummary(id){
-  const l=byId(id), c=l.convo;
+  const l=byId(id),c=l.convo;state.openLead=id;
   setHead("From Vini","Conversation summary",`${l.name} · ${l.contact}`);
-  const sigIcon={good:'<path d="M20 6L9 17l-5-5"/>',warn:'<path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>'};
+  const ic={good:'<path d="M20 6L9 17l-5-5"/>',warn:'<path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>'};
   document.getElementById("d-body").innerHTML=`
     <div class="kv">
       <div class="k">Lead generated</div><div class="v mono">${l.leadDate}</div>
@@ -554,76 +598,102 @@ function openSummary(id){
       <div class="k">Service needed</div><div class="v">${c.interest}</div>
       <div class="k">Slot requested</div><div class="v">${c.slot}</div>
       <div class="k">Car location</div><div class="v mono">${c.carLoc}</div>
-      <div class="k">Nearest service centre</div><div class="v" style="font-size:12px">${c.centre}</div>
-    </div>
+      <div class="k">Nearest service centre</div><div class="v" style="font-size:12px">${c.centre}</div></div>
+    <div class="sectlab">Sales representative notes</div>
+    <div class="repnotes ${l.notes?"":"empty"}">${l.notes?esc(l.notes):"—"}</div>
     <div class="sectlab">What Vini picked up</div>
-    <div class="signals">${c.sigs.map(s=>`<span class="sig sig-${s[0]}"><svg viewBox="0 0 24 24">${sigIcon[s[0]]}</svg>${s[1]}</span>`).join("")}</div>
+    <div class="signals">${c.sigs.map(s=>`<span class="sig sig-${s[0]}"><svg viewBox="0 0 24 24">${ic[s[0]]}</svg>${s[1]}</span>`).join("")}</div>
     <div class="sectlab">Conversation highlights</div>
-    <div class="transcript">${c.script.map(m=>`<div class="msg ${m[0]}">
-      <div class="av">${m[0]==='v'?'AI':m[1][0]}</div>
+    <div class="transcript">${c.script.map(m=>`<div class="msg ${m[0]}"><div class="av">${m[0]==="v"?"AI":m[1][0]}</div>
       <div><div class="nm">${m[1]}</div><div class="tx">${m[2]}</div></div></div>`).join("")}</div>`;
-  document.getElementById("d-foot").innerHTML=`
-    <button class="btn btn-ghost" onclick="openCall(${l.id})">Call</button>
+  document.getElementById("d-foot").innerHTML=`<button class="btn btn-ghost" onclick="openCall(${l.id})">Call</button>
     <button class="btn btn-primary" onclick="openBook(${l.id})">Book appointment</button>`;
   openDrawer();
 }
 
+const SLOTS=[["9:00 AM",1],["10:30 AM",1],["12:00 PM",0],["1:30 PM",1],["2:00 PM",1],["4:00 PM",1]];
 function openBook(id){
-  const l=byId(id);
+  const l=byId(id);state.openLead=id;
+  if(state.bookSel===null) state.bookSel = (l.id===1||(l.convo.slot||"").includes("Wed")) ? "2:00 PM" : "1:30 PM";
   setHead("One-click booking","Book appointment",`${l.name} · ${l.veh}`);
-  const slots=[["9:00 AM",1],["10:30 AM",1],["12:00 PM",0],["1:30 PM",1],["2:00 PM",1],["4:00 PM",1]];
-  const presel = l.convo.slot.includes("Wed")||l.id===1 ? "2:00 PM" : "1:30 PM";
   document.getElementById("d-body").innerHTML=`
     <div class="field"><label>Customer name <span class="prefill">✓ prefilled from Vini</span></label>
       <div class="inp lock lockrow"><span>${l.name}</span></div></div>
     <div class="row2">
       <div class="field"><label>Lead generated <span class="lk">🔒 locked</span></label>
         <input class="inp lock" value="${l.leadDate}" disabled></div>
-      <div class="field"><label>Appointment date</label>
-        <input class="inp" value="Wed, Jul 30, 2025"></div>
-    </div>
-    <div class="field"><label>Booking slot <span class="prefill">✓ requested Wed/Thu PM</span></label>
-      <div class="slots">${slots.map(s=>`<div class="slot ${s[1]?'':'off'} ${s[0]===presel?'sel':''}">${s[0]}<small>${s[1]?'open':'booked'}</small></div>`).join("")}</div></div>
+      <div class="field"><label>Appointment date</label><input class="inp" id="bookDate" value="Wed, Jul 30, 2025"></div></div>
+    <div class="field"><label>Booking slot <span class="prefill">✓ from Vini's request</span></label>
+      <div class="slots">${SLOTS.map(sl=>`<div class="slot ${sl[1]?"":"off"} ${sl[0]===state.bookSel?"sel":""}" ${sl[1]?`onclick="pickSlot('${sl[0]}')"`:""}>${sl[0]}<small>${sl[1]?"open":"booked"}</small></div>`).join("")}</div></div>
     <div class="row2">
-      <div class="field"><label>Service type</label>
-        <input class="inp" value="${l.convo.interest.replace(' — booked','')}"></div>
-      <div class="field"><label>Vehicle</label>
-        <input class="inp" value="${l.convo.model}"></div>
-    </div>
-    <div class="field"><label>Service location <span class="lk">from DMS</span></label>
-      <input class="inp" value="${l.convo.centre}"></div>`;
-  document.getElementById("d-foot").innerHTML=`
-    <button class="btn btn-ghost" onclick="closePane()">Cancel</button>
-    <button class="btn btn-ok" onclick="closePane()">Confirm booking →</button>`;
+      <div class="field"><label>Service type</label><input class="inp" value="${l.convo.interest.replace(" — booked","")}"></div>
+      <div class="field"><label>Vehicle</label><input class="inp" value="${l.convo.model}"></div></div>
+    <div class="field"><label>Service location <span class="lk">from DMS</span></label><input class="inp" value="${l.convo.centre}"></div>`;
+  document.getElementById("d-foot").innerHTML=`<button class="btn btn-ghost" onclick="closePane()">Cancel</button>
+    <button class="btn btn-ok" onclick="confirmBook(${l.id})">Confirm booking →</button>`;
   openDrawer();
+}
+function pickSlot(s){ state.bookSel=s; openBook(state.openLead); }
+function confirmBook(id){
+  const l=byId(id);
+  const date=(document.getElementById("bookDate")||{}).value||"Wed, Jul 30";
+  const slot=state.bookSel||"2:00 PM";
+  l.status="bk"; l.touchMin=0; l.booked=`${date.replace(", 2025","")} · ${slot}`;
+  l.convo.slot=`${slot} (confirmed)`; l.convo.interest=l.convo.interest.includes("booked")?l.convo.interest:l.convo.interest+" — booked";
+  state.bookSel=null;
+  closePane(); renderMain();
+  toast(`Appointment booked — ${l.name}, ${slot}`);
 }
 
 function openCall(id){
-  const l=byId(id);
+  const l=byId(id);state.openLead=id;
   setHead("Call & log","Log this call",`${l.name} · ${l.contact}`);
+  const opts=[["work","Working — reached, in progress"],["bk","Appointment booked"],["fu","Follow-up required"],
+    ["un","Unreachable — no answer"],["lost","Lost — not interested"]];
   document.getElementById("d-body").innerHTML=`
-    <div class="calling">
-      <div class="pulse"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
-      <div class="cs">Calling ${l.name.split(" ")[0]}…</div><div class="cn">${l.contact}</div>
-    </div>
+    <div class="calling"><div class="pulse"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+      <div class="cs">Calling ${l.name.split(" ")[0]}…</div><div class="cn">${l.contact}</div></div>
     <div class="field"><label>Update lead status</label>
-      <select class="inp"><option${l.status==='work'?' selected':''}>Working — reached, in progress</option>
-        <option>Appointment booked</option><option>Follow-up required</option>
-        <option>Unreachable — no answer</option><option>Lost — not interested</option></select></div>
+      <select class="inp" id="callStatus">${opts.map(o=>`<option value="${o[0]}" ${l.status===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div>
     <div class="field"><label>Special requests / notes</label>
-      <textarea class="inp" placeholder="e.g. Wants black exterior, has a trade-in, prefers evening slots…"></textarea></div>
+      <textarea class="inp" id="callNotes" placeholder="e.g. Wants black exterior, has a trade-in, prefers evening slots…"></textarea></div>
     <div class="row2">
       <div class="field"><label>Next action</label>
-        <select class="inp"><option>Book appointment</option><option>Send finance link</option><option>Follow up by text</option><option>None</option></select></div>
-      <div class="field"><label>When</label><input class="inp" value="Today, 5:00 PM"></div>
-    </div>`;
-  document.getElementById("d-foot").innerHTML=`
-    <button class="btn btn-ghost" onclick="closePane()">End call</button>
-    <button class="btn btn-primary" onclick="closePane()">Save & update lead</button>`;
+        <select class="inp" id="callNext"><option>Book appointment</option><option>Send finance link</option><option>Follow up by text</option><option>None</option></select></div>
+      <div class="field"><label>When</label><input class="inp" id="callWhen" value="Today, 5:00 PM"></div></div>`;
+  document.getElementById("d-foot").innerHTML=`<button class="btn btn-ghost" onclick="closePane()">End call</button>
+    <button class="btn btn-primary" onclick="saveCall(${l.id})">Save & update lead</button>`;
   openDrawer();
 }
-window.openScore=openScore;window.openSummary=openSummary;window.openBook=openBook;window.openCall=openCall;window.closePane=closePane;
-render();
+function saveCall(id){
+  const l=byId(id);
+  const ns=(document.getElementById("callStatus")||{}).value||l.status;
+  const notes=((document.getElementById("callNotes")||{}).value||"").trim();
+  if(notes) l.notes=notes;
+  l.status=ns; l.touchMin=0;
+  if(ns==="un"){ const [a,b]=(l.attempts||"1/4").split("/"); l.attempts=`${Math.min(+a+1,+b)}/${b}`; }
+  else l.attempts=undefined;
+  if(ns==="bk"&&!l.booked) l.booked="Scheduled — see notes";
+  closePane(); renderMain();
+  toast(`Lead updated — ${l.name}: ${STATUS[ns].label}`);
+}
+
+/* ---------------- TOAST ---------------- */
+let toastTimer;
+function toast(msg){
+  document.getElementById("toastMsg").textContent=msg;
+  const t=document.getElementById("toast"); t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2800);
+}
+
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closePane(); });
+
+/* expose + init */
+byId(3).notes="Comparing SE vs XSE, leaning XSE. Wants to see both side by side on the lot. Best reached after 5 PM on weekdays.";
+byId(6).notes="Payment-sensitive — balked at the monthly quote. Pitch lease / longer term to lower it. Still cross-shopping a 4Runner at another store.";
+
+Object.assign(window,{setView,setSort,setFilter,setSearch,openScore,openSummary,openBook,openCall,closePane,pickSlot,confirmBook,saveCall});
+renderMain();
 </script>
 </body>
 </html>
